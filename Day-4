@@ -1,0 +1,24 @@
+class Solution {
+public:
+int solve(int idx,int en,vector<int>&money,vector<int>&dp){
+    if(idx==en) return money[idx];
+    if(idx<en) return 0;
+    if(dp[idx]!=-1) return dp[idx];
+    int pick=INT_MIN;
+    pick=money[idx]+solve(idx-2,en,money,dp);
+    int notpick=solve(idx-1,en,money,dp);
+    return dp[idx]=max(pick,notpick);
+}
+    int houseRobber(vector<int>& money) {
+        int n=money.size();
+        if(n==1) return money[0];
+        vector<int> dp1(n,-1);
+        int ans1=solve(n-2,0,money,dp1);
+        vector<int>dp2(n,-1);
+        int ans2=solve(n-1,1,money,dp2);   
+        return max(ans1,ans2);
+    }
+};
+
+// TC - O(n)
+// SC - O(n)
